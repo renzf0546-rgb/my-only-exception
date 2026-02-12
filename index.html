@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>14th Day of February!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="parallax-wrapper">
+
+        <!-- CARD -->
+        <div class="position" id="card">
+            <div class="heart"></div>
+
+            <h1>To My Lyra,</h1>
+
+            <p>
+                Happy 14th of February, Mahal ko! If you're reading this, siguro medyo naluluha kana HAHAHAHAHAHAH suri na! :> <br><br>
+
+                OKAY! Jokes aside. Soo you might be wondering.. Why did I use the same layout as my previous one..? 
+                Well.. I just want na habang nababasa mo ito, naaalala mo rin yung unang version niya:> 
+                Nawa'y mapangiti parin kita na parang nung nauna kong gawa:> hehe <br><br>
+
+                Babuuu! Thankyou for still staying with me kahit na minsan medyo makulit talaga aku hihi <br><br>
+
+                Remember na nandito lang ako lagi for youu and that I will support you po no matter what. 
+                Magkasama tayo hanggang mareach na natin yung dreams natin, okay? <br><br>
+
+                Iloveyou soo muchhh, Lyraa! till infinity runs out.
+            </p>
+
+            <p class="yours">-Yours (literal:>), Renz.</p>
+        </div>
+
+        <!-- IMAGES -->
+        <img class="image layer" data-speed="3" src="pviolin.png" alt="">
+        <img class="image2 layer" data-speed="-3" src="IMG2.png" alt="">
+
+    </div>
+
+    <audio id="sound">
+        <source src="Sarah Bernhardt - The Only Exception (Piano Cover) (SPOTISAVER).mp3">
+    </audio>
+
+    <script>
+        // Music
+        window.addEventListener('click', () => {
+            document.getElementById("sound").play();
+        });
+
+        // Parallax
+        const card = document.getElementById("card");
+        const layers = document.querySelectorAll(".layer");
+
+        window.addEventListener("mousemove", (e) => {
+
+            let x = (window.innerWidth / 2 - e.clientX) / 40;
+            let y = (window.innerHeight / 2 - e.clientY) / 40;
+
+            // Card stays centered + slight movement
+            card.style.transform = 
+                `translate(-50%, -50%) translate(${x}px, ${y}px)`;
+
+            // Images move stronger
+            layers.forEach(layer => {
+                const speed = layer.getAttribute("data-speed");
+                layer.style.transform =
+                    `translate(${x * speed}px, ${y * speed}px)`;
+            });
+
+        });
+    </script>
+
+</body>
+</html>
